@@ -1,9 +1,9 @@
 FP3:
   Names:
-    - fp3
-    - FP3
-    - Fairphone 3
-  PrettyName: Fairphone 3
+    - ginna
+    - Ginna
+    - Moto E 2020
+  PrettyName: Motorola Moto E 2020 (Ginna)
   DeviceType: phone
   GridUnit: 23
   WebkitDpr: 2.3
