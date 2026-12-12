@@ -1,0 +1,14 @@
+[Unit]
+Description=Android ConfigStore HIDL Service for Halium
+After=lxc@android.service android-service.service
+Before=lightdm.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/lxc-attach -n android -- stop vendor.configstore-hal
+ExecStart=/usr/bin/lxc-attach -n android -- /vendor/bin/hw/android.hardware.configstore@1.1-service
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

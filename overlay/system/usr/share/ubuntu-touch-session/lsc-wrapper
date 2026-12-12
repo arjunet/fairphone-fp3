@@ -21,7 +21,12 @@ esac
 # /vendor/lib/egl in the sphal namespace, so the host libhybris linker cannot
 # find them ("dlopen failed: library ... not found") and the compositor comes
 # up with no GL. Point HYBRIS_LD_LIBRARY_PATH at the vendor GL dirs explicitly.
-export HYBRIS_LD_LIBRARY_PATH=/vendor/lib/egl:/vendor/lib/hw:/vendor/lib:/system/lib:/system/lib/vndk-sp-29
+if [ "$(dpkg --print-architecture)" = "arm64" ]; then
+    export HYBRIS_LD_LIBRARY_PATH=/vendor/lib64/egl:/vendor/lib64:/system/lib64
+    export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=65536
+else
+    export HYBRIS_LD_LIBRARY_PATH=/vendor/lib/egl:/vendor/lib/hw:/vendor/lib:/system/lib:/system/lib/vndk-sp-29
+fi
 
 # Hybris devices tends to have the TLS (thread-local storage) area clobbered by
 # the Bionic libc. This LD_PRELOAD reserves some space for Bionic libc to clober,

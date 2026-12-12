@@ -1,0 +1,24 @@
+#!/bin/sh
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=65536
+LSC_FLAGS="--enable-num-framebuffers-quirk=true --disable-overlays=true"
+[ -d /etc/default/lsc-wrapper.d ] && . /etc/default/lsc-wrapper.d/*
+
+. /etc/environment
+export ANDROID_ROOT
+export MIR_SERVER_ENABLE_MIRCLIENT=1
+export HYBRIS_LD_LIBRARY_PATH=/vendor/lib64/egl:/vendor/lib64/hw:/vendor/lib64:/system/lib64:/system/lib64/vndk-sp-29
+
+export XDG_RUNTIME_DIR=/run
+export WAYLAND_DISPLAY=wayland-syscomp
+
+if [ -e /dev/tty0 ]; then
+    CONSOLE_PROVIDER=vt
+else
+    CONSOLE_PROVIDER=none
+fi
+
+exec lomiri-system-compositor \
+    $LSC_FLAGS \
+    --console-provider=$CONSOLE_PROVIDER \
+    --spinner=/usr/bin/lomiri-system-compositor-spinner \
+    "$@"
